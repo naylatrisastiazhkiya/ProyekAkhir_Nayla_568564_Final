@@ -1,48 +1,154 @@
-# Jogja School Safe WebGIS Interactive
+# ProyekAkhir_NaylaTrisasti_568564
+JogjaSchoolSafe
+### WebGIS for School Accessibility and Safety in Yogyakarta City
 
-WebGIS interaktif tematik untuk mengeksplorasi sebaran lokasi SMP di Kota Yogyakarta dan kedekatannya terhadap jaringan jalan utama (`trunk`, `primary`, `secondary`). Jarak yang ditampilkan merupakan jarak lurus terdekat hasil analisis *Near*, bukan jarak tempuh rute atau indeks keselamatan lalu lintas.
+JogjaSchoolSafe merupakan aplikasi **Web Geographic Information System (WebGIS)** yang dikembangkan untuk memvisualisasikan, menelusuri, dan mengevaluasi aksesibilitas serta keamanan lokasi Sekolah Menengah Pertama (SMP) di Kota Yogyakarta.
 
-Kategori operasional:
-- **Tinggi**: 0–100 m
-- **Sedang**: >100–500 m
-- **Rendah**: >500 m
+Aplikasi ini mengintegrasikan data spasial sekolah, batas administrasi, dan jaringan jalan ke dalam peta interaktif berbasis web. Melalui JogjaSchoolSafe, pengguna dapat memperoleh informasi mengenai persebaran sekolah dan kondisi aksesibilitasnya berdasarkan analisis geospasial.
 
-## Pembaruan Utama pada Revisi Ini
-1. **Pilihan Basemap Interaktif**: OpenStreetMap, Esri Light Gray, Esri World Street Map, Esri World Imagery (citra satelit), dan Esri Dark Gray melalui kontrol pemilih basemap langsung di peta tanpa memuat ulang halaman, lengkap dengan penyesuaian kontras untuk basemap satelit.
-2. **Sticky Navbar**: Navigasi (`Beranda`, `Peta`, `Data Sekolah`) tetap terlihat di atas layar saat halaman digulir dengan latar belakang semi-transparan dan bayangan halus.
-3. **Storytelling Visual Beranda**: Pengembangan beranda yang menyampaikan konsep keterjangkauan secara tersirat melalui kartu eksplorasi, diagram spektrum jarak, serta ringkasan statistik aktual langsung dari MySQL (tanpa angka fiktif).
-4. **Palet Warna Harmonis**: Kombinasi *slate-teal*, hijau hutan, krem/putih tulang, dan *ochre* hangat yang konsisten di seluruh halaman.
-5. **Tooltip & Highlight Ruas Jalan**: Setiap ruas jalan utama dari GeoServer (WFS) menampilkan tooltip otomatis dari atribut asli saat diarahkan kursor disertai efek *highlight*, dengan *fallback* otomatis ke WMS jika WFS tidak aktif.
-6. **Simbol Ikon Bangunan Sekolah (*School Building*)**: Titik SMP ditampilkan sebagai ikon bangunan sekolah SVG berkode warna aksesibilitas yang ukurannya menyesuaikan tingkat *zoom*, lengkap dengan pencarian cepat di peta dan tautan langsung (`?npsn=`) dari halaman Data Sekolah.
+---
 
-## Teknologi
-HTML5, CSS3, Bootstrap 5.3, Leaflet 1.9.4, Leaflet Fullscreen Plugin, PHP, MySQL, GeoServer (WFS & WMS), ArcGIS Pro.
+## 📸 Preview
+1. Homepage WebGIS
+<img width="1918" height="895" alt="image" src="https://github.com/user-attachments/assets/c2c3e95a-c98c-4c0b-8e6b-00fa1e956c89" />
 
-## Menjalankan Secara Lokal
-1. Ekstrak folder `JogjaSchoolSafe_Web` ke `C:\xampp\htdocs\` atau timpa isi folder proyek lama setelah membuat salinan cadangan.
-2. Jalankan **Apache** dan **MySQL** melalui XAMPP. Pastikan database `jogja_schoolsafe` dan tabel `sekolah_smp` tersedia sesuai konfigurasi `config/database.php`.
-3. Jalankan **GeoServer** pada port `8080`. Pastikan workspace `jogja_schoolsafe` serta tiga layer berikut aktif (baik WMS maupun WFS bawaan GeoServer):
-   - `jogja_schoolsafe:sekolah_smp_analisis`
-   - `jogja_schoolsafe:jalan_utama_yogyakarta_utm`
-   - `jogja_schoolsafe:ADMINISTRASIDESA_AR_25K`
-4. Sesuaikan `config/geoserver.php` apabila port atau nama workspace/layer berbeda.
-5. Buka `http://localhost/jogja-schoolsafe/` pada peramban.
+2. Tampilan Peta Interaktif
+<img width="1918" height="911" alt="image" src="https://github.com/user-attachments/assets/90188ccb-272c-460c-a04b-ac08d29d4240" />
 
-## Struktur Folder
-- `index.php` — Halaman beranda, *storytelling* aksesibilitas, dan ringkasan statistik aktual MySQL
-- `map.php` — Halaman peta interaktif Leaflet dengan pemilih basemap, pencarian sekolah, filter, dan legenda
-- `data.php` — Halaman tabel data sekolah dari MySQL dengan pencarian, filter, ekspor CSV, dan tautan ke peta
-- `api/wfs.php` — Proxy aman WFS GeoJSON ke GeoServer untuk simbol sekolah & tooltip ruas jalan
-- `api/feature-info.php` — Proxy WMS `GetFeatureInfo` (sebagai *fallback* apabila WFS tidak aktif)
-- `config/database.php` — Konfigurasi koneksi MySQL lokal
-- `config/geoserver.php` — Konfigurasi URL WMS/WFS dan nama layer GeoServer
-- `includes/` — Komponen `header.php`, `footer.php`, dan kueri data aktual `data.php`
-- `assets/css/style.css` — Stylesheet terpadu seluruh halaman
-- `assets/js/map.js` — Logika peta Leaflet, basemap switcher, ikon bangunan sekolah, dan tooltip jalan
-- `assets/js/table.js` — Filter tabel langsung dan ekspor CSV
+3. Informasi Sekolah
+<img width="1920" height="962" alt="image" src="https://github.com/user-attachments/assets/69af1c11-1d6b-4858-a8f1-84752ca38213" />
 
 
-## Identitas Produk
-Nama tampilan proyek: **Jogja School Safe WebGIS Interactive**. Ikon aplikasi dan favicon menggunakan simbol gedung sekolah berbentuk lingkaran yang disimpan pada `assets/img/`.
-=======
+## 🎯 Project Objectives
+
+Pengembangan JogjaSchoolSafe bertujuan untuk:
+
+- Memvisualisasikan persebaran lokasi SMP di Kota Yogyakarta.
+- Menyediakan informasi spasial mengenai lokasi dan karakteristik sekolah.
+- Menganalisis aksesibilitas sekolah berdasarkan jaringan jalan.
+- Mengidentifikasi wilayah dengan tingkat aksesibilitas yang berbeda.
+- Menyediakan media informasi geografis yang interaktif dan mudah digunakan.
+
+---
+
+## ✨ Key Features
+
+- **Interactive Map** — Menampilkan peta persebaran SMP di Kota Yogyakarta secara interaktif.
+- **School Location** — Menampilkan titik lokasi sekolah beserta informasi pendukungnya.
+- **Road Network Visualization** — Memvisualisasikan jaringan jalan sebagai informasi pendukung analisis aksesibilitas.
+- **Accessibility Analysis** — Menyajikan hasil analisis aksesibilitas sekolah berdasarkan parameter geospasial.
+- **Layer Control** — Memungkinkan pengguna mengaktifkan dan menonaktifkan layer peta.
+- **Basemap Selection** — Menyediakan beberapa pilihan basemap sesuai kebutuhan visualisasi.
+- **School Information** — Menampilkan informasi sekolah melalui fitur interaksi pada peta.
+
+---
+
+## 🛠️ Technologies Used
+
+| Category | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Mapping Library | Leaflet.js |
+| Geospatial Server | GeoServer |
+| Geospatial Processing | ArcGIS Pro |
+| Spatial Data Format | Shapefile, GeoJSON |
+| Geospatial Services | WMS / WFS |
+| Local Development | XAMPP |
+| Code Editor | Visual Studio Code |
+
+---
+
+## 🗺️ Data Sources
+
+Data yang digunakan dalam pengembangan JogjaSchoolSafe meliputi:
+
+1. **School Locations** — Data persebaran titik lokasi SMP di Kota Yogyakarta yang diperoleh dari OpenStreetMap (OSM) dan melalui proses verifikasi serta penyesuaian koordinat.
+2. **Administrative Boundaries** — Data batas administrasi Kota Yogyakarta sebagai dasar pembatasan wilayah kajian.
+3. **Road Network** — Data jaringan jalan yang digunakan untuk mendukung analisis aksesibilitas sekolah.
+
+Seluruh data spasial diproses dan disesuaikan menggunakan ArcGIS Pro sebelum dipublikasikan melalui GeoServer dan ditampilkan pada aplikasi WebGIS.
+
+---
+
+## ⚙️ Development Workflow
+
+Proses pengembangan JogjaSchoolSafe dilakukan melalui beberapa tahapan:
+
+1. **Data Collection** — Pengumpulan data lokasi sekolah, batas administrasi, dan jaringan jalan.
+2. **Data Processing** — Pengolahan, pemeriksaan, dan penyesuaian data spasial menggunakan ArcGIS Pro.
+3. **Spatial Analysis** — Analisis aksesibilitas sekolah berdasarkan parameter dan kriteria yang telah ditentukan.
+4. **Data Publishing** — Publikasi data spasial melalui GeoServer menggunakan layanan WMS/WFS.
+5. **Web Development** — Pembuatan antarmuka dan integrasi peta menggunakan HTML, CSS, JavaScript, dan Leaflet.js.
+6. **Map Visualization** — Integrasi layer spasial ke dalam WebGIS sehingga dapat ditampilkan dan dieksplorasi secara interaktif.
+
+---
+
+## 📊 Analysis Results
+
+Hasil pengolahan dan analisis geospasial digunakan untuk menggambarkan kondisi aksesibilitas SMP di Kota Yogyakarta.
+
+Analisis dilakukan melalui pemanfaatan jaringan jalan dan parameter spasial yang telah ditentukan. Hasilnya divisualisasikan dalam bentuk peta tematik untuk membantu pengguna memahami variasi tingkat aksesibilitas sekolah berdasarkan wilayah kajian.
+
+<img width="1822" height="842" alt="Screenshot 2026-12-20 200615" src="https://github.com/user-attachments/assets/1d004839-fab6-428a-86be-3ac3ccad394b" />
+
+
+---
+
+## 🚀 How to Run
+
+Untuk menjalankan aplikasi JogjaSchoolSafe secara lokal:
+
+1. Clone atau download repository ini.
+2. Ekstrak folder proyek jika menggunakan file ZIP.
+3. Pastikan XAMPP telah terpasang pada perangkat.
+4. Pindahkan folder proyek ke direktori `htdocs` XAMPP.
+5. Jalankan Apache melalui XAMPP Control Panel.
+6. Pastikan layanan GeoServer aktif dan layer yang dibutuhkan telah dipublikasikan.
+7. Buka browser dan akses:
+
+   `http://localhost/JogjaSchoolSafe_Web_Nayla/`
+
+8. Aplikasi dapat digunakan untuk menjelajahi peta dan fitur yang tersedia.
+
+**Note:** Pastikan konfigurasi URL layanan GeoServer pada aplikasi telah disesuaikan dengan alamat server yang digunakan.
+
+---
+
+## 📁 Project Structure
+
+```text
+JogjaSchoolSafe/
+│
+├── index.html
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── assets/
+│   ├── images/
+│   └── icons/
+│
+└── README.md
+```
+
+<img width="377" height="790" alt="image" src="https://github.com/user-attachments/assets/c8397f3b-f331-4246-ac93-2e4bef9d08e8" />
+
+
+---
+
+## 👥 Project Information
+
+**Project Name:** JogjaSchoolSafe  
+**Project Type:** Web Geographic Information System (WebGIS)  
+**Study Area:** Yogyakarta City, Special Region of Yogyakarta, Indonesia  
+**Development Focus:** School Accessibility and Safety  
+**Course:** Pemrograman Geospasial: Web (PGWEB)
+
+---
+
+## 📌 Notes
+
+JogjaSchoolSafe dikembangkan sebagai proyek akademik untuk mengimplementasikan pemanfaatan teknologi Sistem Informasi Geografis berbasis web dalam visualisasi dan analisis aksesibilitas sekolah.
 
