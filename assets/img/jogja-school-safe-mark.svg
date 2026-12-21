@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Jogja School Safe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#174a43"/>
+      <stop offset="1" stop-color="#246b5d"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="61" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="54.5" fill="none" stroke="#f0d7a7" stroke-width="3"/>
+  <circle cx="64" cy="64" r="47" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"/>
+  <g fill="none" stroke="#fffaf0" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 57.5 64 35l37 22.5"/>
+    <path d="M36.5 54.5V91h55V54.5"/>
+    <path d="M54 91V70h20v21"/>
+    <path d="M64 35V23"/>
+    <path d="M64 23l14 5.5L64 34"/>
+  </g>
+  <g fill="#f0d7a7">
+    <rect x="43" y="63" width="7" height="8" rx="1.5"/>
+    <rect x="78" y="63" width="7" height="8" rx="1.5"/>
+  </g>
+</svg>
