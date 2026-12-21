@@ -44,3 +44,5 @@ HTML5, CSS3, Bootstrap 5.3, Leaflet 1.9.4, Leaflet Fullscreen Plugin, PHP, MySQL
 
 ## Identitas Produk
 Nama tampilan proyek: **Jogja School Safe WebGIS Interactive**. Ikon aplikasi dan favicon menggunakan simbol gedung sekolah berbentuk lingkaran yang disimpan pada `assets/img/`.
+=======
+
